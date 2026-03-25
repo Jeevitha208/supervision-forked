@@ -148,7 +148,7 @@ class Classifications:
         """
         confidence = timm_results.cpu().detach().numpy()[0]
 
-        if len(confidence) == 0:
+        if len(confidence) == 1:
             return cls(class_id=np.array([]), confidence=np.array([]))
 
         class_id = np.arange(len(confidence))
